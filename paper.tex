@@ -1,0 +1,881 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{booktabs,amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\usd}{\mathrm{USD}}
+\newcommand{\tb}{\fontsize{10.7bp}{14bp}\selectfont\setlength{\tabcolsep}{5bp}}
+\hypersetup{pdftitle={Who bears the reset delay when Treasury reopens a floating-rate note?},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Who bears the reset delay when Treasury\\ reopens a floating-rate note?\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 18 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+When the U.S. Treasury sells more of an outstanding floating-rate
+note, that note can reset later than other notes tied to the same index.
+The buyer pays accrued interest only through the day before delivery.
+We use later invoices to recover the resulting one-day exposure.
+In 29 of 104 reopenings through September 2026 the delay changed daily accrual.
+Holding clean prices fixed, the absolute changes in coupon payments
+net of accrued interest sum to \$2.45 million across events.
+Previously issued principal accounts for 83.1\%.
+Six final settlement days lack direct or subsequent observations.
+Allowing either fixing on each of them puts the signed change
+between $-\$712{,}000$ and $-\$373{,}000$ on fixed principal.
+We also ask how to retain a locked invoice and one common coupon.
+The unique rule that balances the nominal cash flows on every path
+minimizes worst-case squared deviations across issue cohorts.
+For absolute deviations we derive a different optimal rule for two delays.
+
+\section{Two notes on the same day}\label{sec:ex}
+
+On May 30, 2025, two U.S. Treasury notes used different values
+for the same floating-rate index. The January 31 note used
+$4.301263071\%$ and the April 30 note used $4.331921326\%$.
+Both tracked the high rate at the weekly auction of 13-week
+bills. The discrepancy arose before adding the separate spreads
+on the two notes.
+
+That Friday Treasury delivered nearly \$28 billion more of the
+April note. A sale of more principal under the same security
+identifier is a \emph{reopening}. The offering identified the May 19
+bill auction as its fixing. The next bill auction, on May 27, brought
+the high rate down from $4.285\%$ to $4.255\%$. The January note
+switched on May 28. The April note stayed on the higher rate through
+Friday. On Saturday the two indexes agreed again
+\cite{may,files}.
+
+Whose interest changed? Start with \$100 already outstanding.
+It earns three extra daily differences in the July coupon. The buyer
+of another \$100 on Friday receives precisely that coupon. But the
+buyer also pays Treasury for interest that has accrued since April 30,
+including Wednesday and Thursday. Friday is left out of the invoice.
+The buyer keeps just one daily difference. A June buyer pays for all
+three and keeps none. This distinction survives even when the April,
+May and June purchases all belong to one investor.
+
+The May auction result alone leaves an awkward question. What if
+the April note had switched on Friday morning? Its May invoice would
+have been exactly the same. A complete daily accrual series resolves
+this question for the April note. For many older notes the available
+series has already rolled off. Their next reopening supplies a second
+observation of the same coupon balance. We exploit that observation
+both to test the timing convention and to bound the effect of the
+last day when there is no further sale.
+
+We measure an undiscounted change in interest paid to security
+holders net of accrued interest received at issue. Our comparison
+allows the usual weekly reset at a reopening and keeps original
+issue and coupon-date conventions in place. Prices exclusive of
+accrual, face amounts and all other terms remain fixed.
+In 32 of 33 windows with an intervening bill auction, bidders knew
+the new fixing before bidding on the note. They could price the cash
+flows. A change in the cash flows gives no estimate of their trading
+profits or of Treasury's equilibrium funding cost.
+
+A second question concerns the terms of a reopening. Suppose the
+invoice has to be fixed before a new index is available, and every
+unit must remain interchangeable. Can a subsequent adjustment to
+the common coupon protect both groups of units? Their deviations
+from prompt reset differ by the frozen invoice error, whatever
+coupon the issuer selects. A natural compromise allocates the
+correction in proportion to the incoming share. We show that this
+rule is forced by cash balance and solves a sequential minimax
+problem. The choice of loss matters. With an absolute-dollar
+objective the first adjustment may depend on how much principal
+will be sold at the \emph{next} reopening.
+
+\paragraph{Related work.}
+Fleckenstein and Longstaff \cite{fl} study the premium attached
+to price stability. Hartley and Jermann \cite{hj} develop a pricing
+method for Treasury floaters. The closest institutional treatment
+is Le and Zhu \cite[Sections 2 and 4]{lz}, who incorporate lockouts in
+their valuation and study Treasury borrowing costs. Their count of
+146 sales through 2025, including two small off-cycle reopenings,
+also provides a check on our sample. We take the price out of the
+comparison to isolate the principal exposed to each day's rate.
+This permits a test using public accrual records alone.
+
+Advance notice of payments also figures in the Alternative
+Reference Rates Committee's discussion of a possible Treasury note
+linked to overnight rates \cite{arrc}. Our contracts use a bill
+index. The design question applies more broadly whenever the
+buyer pays a frozen accrual and all units share the next coupon.
+The finite optimization in Section~\ref{sec:absolute} uses
+multiaffine interpolation as in Bertsimas, Iancu and Parrilo
+\cite{bip}. Here the feasible adjustment changes direction at a
+zero invoice error, and a zero-shock date can still bring a new
+cohort into the problem.
+
+\section{The invoice and the next coupon}\label{sec:invoice}
+
+Write $T$ for the settlement date of a reopening.
+A \emph{fixing} specifies the bill auction used to compute a day's
+index. Under the ordinary weekly reset the fixing is the most recent
+13-week bill auction strictly before the accrual day. Treasury
+specifies a two-business-day lockout around an issue or payment
+\cite{rule,terms,faq}. In what follows \emph{prompt reset} switches
+off the lockout at reopenings alone.
+
+Let $A$ be the last bill auction strictly before $T$. In the data
+the fixing designated for the sale is either $A$ itself or the
+immediately preceding auction $F$. In the second case call
+$A+1,\ldots,T$ the window and write $n=T-A$ in calendar days.
+Under the \emph{through-settlement} convention the designated
+fixing applies for that entire window. Under \emph{release on
+settlement} it applies through $T-1$. Both use the ordinary
+reset again on $T+1$. These descriptions specify a testable
+calendar, including the day that the buyer's invoice omits.
+
+For a bill with auction high discount rate $h$ in percentage
+points and actual issue-to-maturity term $k$ in days, set
+\begin{equation}\label{eq:daily}
+ I=\left[\frac{h}{1-hk/36{,}000}\right]_9,\qquad
+ d(I,s)=\left[\frac{\max(0,I+s)}{360}\right]_9 .
+\end{equation}
+Here $[\,\cdot\,]_9$ rounds to nine decimal places, $s$ is the
+fixed spread in percentage points and $d$ is dollars per \$100
+of principal. The factor $1-hk/36{,}000$ is the bill purchase price
+per dollar of redemption value. Dividing the discount by this
+price converts the rate to a simple yield. We sum rounded daily
+amounts. For a window let $\delta=d(I_F,s)-d(I_A,s)$.
+Set $n=\delta=0$ if the designated fixing is current.
+
+\begin{proposition}\label{pr:inc}
+Suppose $L$ dollars of principal are already outstanding and
+$q$ dollars are delivered at $T$. All units are entitled to the
+next coupon. Under through-settlement the change from prompt
+reset in net nominal interest on the two blocks is
+\begin{equation}\label{eq:event}
+ E_{\rm old}=\frac{Ln\delta}{100},\qquad
+ E_{\rm new}=\frac{q\delta}{100}.
+\end{equation}
+Units issued later have zero exposure to this window. Under
+release on settlement the two changes are $L(n-1)\delta/100$
+and zero for a nonempty window.
+\end{proposition}
+\begin{proof}
+Separate the contribution of this window in each payment.
+On \$100 the coupon changes by $n\delta$. Earlier units make no
+further issue payment. New units pay $(n-1)\delta$ in additional
+accrual at delivery, and later units pay the entire $n\delta$ when
+issued. Switching on $T$ removes the last daily difference in the
+coupon and leaves the invoice at $T$ intact.
+\end{proof}
+
+For example, the April note in Section~\ref{sec:ex} had a spread
+of $0.160\%$. Its two daily amounts are \$0.012477559 and
+\$0.012392397. Hence $\delta=\$0.000085162$. The May invoice
+was \$0.371956765 per \$100, or $2\delta$ above prompt reset.
+The next reopening, on June 27, had no delay of its own. Its
+invoice was \$0.718011552, or $3\delta$ above prompt reset
+\cite{may}. In Table~\ref{tab:may} the entire difference between
+the first and last entries in the right-hand column is Friday's
+accrual difference.
+
+\begin{table}[htbp]
+\centering
+\caption{Accrued interest on the April 2025 note, dollars per \$100.
+The first row is the published invoice at both settlements.}\label{tab:may}
+\tb
+\begin{tabular}{lrr}\toprule
+Calendar&May 30&June 27\\\midrule
+Through settlement&0.371956765&0.718011552\\
+Prompt reset&0.371786441&0.717756066\\
+Release on settlement&0.371956765&0.717926390\\\bottomrule
+\end{tabular}
+\end{table}
+
+In May the older and incoming blocks were \$32.0544 billion and
+\$27.9900 billion. On the two blocks taken together the coupon
+changed by \$153,405. The incoming block paid \$47,674 more at
+settlement. The resulting \$105,731 splits into \$81,895 on the
+older units and \$23,837 on the new ones, with independent rounding.
+The common coupon puts most of this particular change on principal
+that Treasury had already sold.
+
+\section{Reconstructing the cash flows}\label{sec:panel}
+
+\subsection{Auctions, accruals and principal}
+We use the U.S. Treasury Fiscal Data releases for securities
+auctions, daily floating-rate note (FRN) indexes and the Monthly
+Statement of the Public Debt (MSPD) \cite{files}. The sample
+starts with the first note on January 31, 2014. We stop on
+September 30, 2026, the end of the last full quarter for which the
+downloaded auction table contains all monthly FRN results. Its
+last FRN auction is September 23. We use no later accrual day.
+The frozen extracts, including the field names, are available
+with the paper \cite{rep}.
+
+The 155 sales comprise 51 original issues and 104 reopenings.
+Every note was reopened twice before its first coupon.
+There were two additional sales, delivered December 9, 2019
+and July 18, 2022. We call all sales of one security a \emph{vintage}
+and the principal delivered at any one sale a \emph{cohort}.
+The security identifier maps one-to-one to the original dated
+date in this sample. We use that date as the vintage key after
+joining the source tables. A dated date can precede delivery.
+
+The first extract gives each FRN sale, its designated bill auction
+and the reported accrued interest. A second extract contains 665
+auctions of 13-week bills. For all 155 FRN sales the designated
+date locates a bill auction with exactly the stated high rate.
+The day-by-day calendar is constructed before comparing any
+accrued-interest fields. At the quarterly boundaries we retain
+the designated fixing of the note dated on that boundary for
+the lockout, including the boundary day if a new weekly rate would
+otherwise have intervened. This convention is common to all
+comparisons. Within a coupon period we use \eqref{eq:daily},
+the ordinary weekly reset and the reopening treatment specified
+in Section~\ref{sec:invoice}. At settlement we read the running
+balance \emph{before} adding the day's accrual. At a coupon
+boundary we start a new balance. The last vintage has an October
+2026 first coupon. Its reopening differences are complete in
+September because all subsequent accruals are common.
+
+A third extract supplies 2,348 daily observations on seven notes
+from January 31, 2025 through September 30, 2026. These are the
+notes present in the daily download and issued by our cutoff.
+We match on the start of the accrual day. The coverage of this
+rolling file is materially shorter than the auction history.
+The fourth extract supplies 297 issue and reopening rows from
+MSPD Table 3. At each sale we use the month-end amounts issued
+for all tranches of that security, converting millions to dollars.
+Recorded redemptions are zero throughout this extract. We sum
+issued amounts across the rows, since a single outstanding amount
+can cover several rows. Earlier principal differs from the
+announced outstanding amount by at most \$488,700. For comparisons
+that sum across successive sales of one vintage we fix all
+cohort faces at the month of its final sale. This choice keeps
+small changes across monthly statements out of the cash-flow
+identity.
+
+\subsection{The missing day}
+Table~\ref{tab:hit} compares exact matches at published precision.
+Fourteen original issues have nonmissing accrued interest owing to
+delivery after the dated date. All three calendars match those
+fourteen. We keep the 104 reopening invoices separate. A change
+in the balance can persist for many days, so the last column
+can record many mismatches from one missed change.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact matches to Treasury records. The reopening calendar
+alone varies across rows.}\label{tab:hit}
+\tb
+\begin{tabular}{lrrrr}\toprule
+&Reopening&Daily&Daily&Running\\
+Calendar&invoices&index&accrual&balance\\\midrule
+Through settlement&104&2,348&2,348&2,348\\
+Release on settlement&81&2,344&2,344&2,159\\
+Prompt reset&59&2,334&2,334&2,152\\\midrule
+Observations&104&2,348&2,348&2,348\\\bottomrule
+\end{tabular}
+\end{table}
+
+At 71 reopenings the latest bill auction and the designated
+auction coincide. The remaining 33 skip exactly one auction each.
+All 33 settlements fall on Fridays, with 18 three-day windows
+and 15 four-day windows. The offering announcement preceded the
+intervening bill auction in all 33 cases. Only the reopening
+auctioned December 18, 2019 and settled December 27 preceded
+the intervening bill auction, held December 23.
+
+Five skipped auctions repeated the high discount rate. Four of
+those left the daily amount unchanged. In the fifth, the bill
+used on December 26, 2025 had a term of 91 days and its replacement
+a term of 90 days. At the same high rate of $3.560\%$ the converted
+indexes were $3.592326951\%$ and $3.591968520\%$. Reading the
+discount rate alone would lose a \$2,658 event.
+
+There are 14 calendar days on which the daily file shows different
+indexes for different notes. They are precisely the days in the
+four active reopening windows covered by the file.
+On each such day only the note being reopened uses the older
+index. The 42 other note-day observations on these dates use the
+new index. In particular, all four settlement days retain the
+older fixing. Comparing notes on the same day rules out a
+market-wide delay in the weekly reset as an explanation of
+these differences.
+
+\subsection{Scale and netting}
+Define the event total $E=E_{\rm old}+E_{\rm new}$, signed
+from the holder's perspective. The two terms have the same sign.
+For the 29 nonzero events, 15 positive and 14 negative,
+the sum of absolute changes in coupons on principal present at
+settlement is \$3,448,412. The associated accrued-interest receipts
+absorb \$998,994. Table~\ref{tab:dollars} gives two decompositions
+of the remaining amount. Its first two rows allocate by issue
+date. The next two allocate by accrual day.
+
+\begin{table}[htbp]
+\centering
+\caption{Event-month weights, dollars rounded independently.
+Gross sums take absolute values before summing across events.}
+\label{tab:dollars}
+\tb
+\begin{tabular}{lrr}\toprule
+Component&Signed sum&Gross sum\\\midrule
+Earlier principal&$-605{,}624$&2,034,244\\
+Incoming principal&$-81{,}654$&415,175\\\midrule
+Days before settlement, net&$-406{,}955$&1,427,792\\
+Settlement day&$-280{,}323$&1,021,627\\\midrule
+All events&$-687{,}278$&2,449,419\\\bottomrule
+\end{tabular}
+\end{table}
+
+Earlier principal bears $83.05\%$ of gross net interest.
+On the \$1.420 trillion of old plus new principal summed over
+the 29 affected events, the gross sum amounts to \$1.73 per
+million dollars. A principal dollar can enter that denominator
+twice. The largest absolute event, December 30, 2022, contributes
+$-\$272{,}481$ under through-settlement. The four active events
+in the daily file together contribute \emph{positive} \$347,674.
+Using only currently visible notes would give a different sign.
+
+The unit of netting matters. On fixed final-month faces the gross
+event sum is \$2,449,418. Combining events first within the 155
+cohorts gives \$2,297,460. Combining all cohorts of each vintage
+before taking absolute values gives \$2,279,737. These quantities
+answer different questions. A unit issued in November can be an
+incoming unit in November and an older unit in December. Its
+first coupon nets the two exposures.
+
+\section{What the invoices identify}\label{sec:identify}
+
+Consider one vintage with sales $0,1,\ldots,m$ before its
+first coupon. Let $q_i>0$ denote fixed face amounts in dollars
+and $W_i=\sum_{r=0}^i q_r$. For $i\ge1$, subtract the prompt-reset
+invoice per \$100 from the reported invoice and call the
+difference $g_i$. Set $g_0=0$. These are \emph{cumulative}
+observations. For instance the June observation in
+Table~\ref{tab:may} records a May delay.
+
+Suppose the accrued balance used in later invoices is the one
+carried into the coupon. From the final settlement onward, let
+the total remaining accrual difference be $x$ per \$100.
+Under the two settlement conventions this is just the last
+settlement day's difference. The following accounting identity
+does not require a choice of convention at any earlier date.
+
+\begin{proposition}\label{pr:id}
+Net interest on cohort $i$ changes by $(g_m+x-g_i)q_i/100$.
+The sum over the vintage is
+\begin{equation}\label{eq:suff}
+ \frac{1}{100}\left\{\sum_{j=1}^m W_{j-1}(g_j-g_{j-1})+W_m x\right\}.
+\end{equation}
+If the last day is unseen and the accrual difference is confined
+to the segment joining $0$ and $\delta_m$ on that day and vanishes
+thereafter, the sharp lower and upper bounds use
+$\min(0,\delta_m)$ and $\max(0,\delta_m)$ for $x$.
+\end{proposition}
+\begin{proof}
+The last invoice ends one day before final settlement.
+The coupon difference is therefore $g_m+x$ on every unit.
+Subtract the respective invoice, sum, and expand
+$g_m-g_i=\sum_{j>i}(g_j-g_{j-1})$. For sharpness, take a calendar
+that agrees with the observed history. Changing just the final
+day changes no invoice for that vintage. Both endpoints are
+feasible when there is no subsequent observation of the balance
+or the day's fixing. Interpolation gives all intermediate values
+if partial adjustments are admitted.
+\end{proof}
+
+This formula also explains why a comparison of contemporaneous
+invoices misses the last day on \emph{early} sales. The day is
+already inside the \emph{next} difference $g_{j+1}-g_j$,
+weighted by the larger face $W_j$. Its contribution is counted
+exactly once.
+
+\paragraph{A check that allows the calendar to vary by sale.}
+For a nonzero window $j$, let $\ell_j$ be any integer between
+zero and $n_j$. Retain the old fixing for its first $\ell_j$
+days and then switch. Write $\ell_j=0$ when $\delta_j=0$ and
+let $(u)_+=\max(0,u)$. An admissible vector must obey
+\begin{equation}\label{eq:enum}
+ g_j=\sum_{r<j}\ell_r\delta_r+
+      \min\{\ell_j,(n_j-1)_+\}\delta_j
+      \qquad (1\le j\le m).
+\end{equation}
+We enumerate those vectors separately for each vintage and
+also require agreement with the daily observations wherever
+available. This is an exact check in billionths of a dollar per
+\$100. All nonzero windows followed by another invoice have
+$\ell_j=n_j$ in every feasible vector. Of seven nonzero windows
+at the last sale, one has direct daily observations. The other
+six each admit precisely $n_j-1$ and $n_j$. Their Cartesian
+product gives 64 calendars with different accrual paths.
+
+\begin{table}[htbp]
+\centering
+\caption{The six vintages with an unobserved active endpoint.
+Dollars on fixed faces. The middle column includes all invoice
+differences of that vintage.}\label{tab:missing}
+\tb
+\begin{tabular}{lrr}\toprule
+Final delivery&Invoice term in \eqref{eq:suff}&Additional day $W_m\delta_m/100$\\\midrule
+December 26, 2014&$-36{,}538$&$-22{,}783$\\
+December 30, 2016&10,290&$-46{,}689$\\
+December 29, 2017&$-236{,}472$&$-104{,}157$\\
+December 27, 2019&$-109{,}878$&$-24{,}403$\\
+December 30, 2022&$-372{,}591$&$-115{,}803$\\
+December 27, 2024&73,433&24,553\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What fixes the sign.}
+Across all vintages the invoice term of \eqref{eq:suff} is
+$-\$398{,}869$. The one observed active final day adds \$874.
+For the upper endpoint add the positive 2024 amount in
+Table~\ref{tab:missing} and none of the five negative amounts.
+For the lower endpoint do the reverse. Rounded to cents, the sharp
+lower and upper bounds are
+\[
+  [-\$711{,}830.51,\;-\$373{,}442.09].
+\]
+Through-settlement gives $-\$687{,}277.75$. These are bounds
+on a historical sum under a stated restriction on the timing of
+the difference. They carry no sampling interpretation.
+With a binary fixing only the two extrema and a discrete set of
+interior points are feasible.
+
+Two sensitivity calculations indicate how much the sign relies
+on that restriction and on the sample. First, allow an additional
+residual of either sign up to $\rho|\delta_m|$ at each of the
+six endpoints. This raises the upper bound by exactly
+$\rho$ times the width of the original interval. At $\rho=1$
+the upper bound is still $-\$35{,}054$.
+Second, dropping any one entire vintage leaves the original
+upper bound negative. Dropping October 2022 brings it to
+$-\$851$, so the margin in this last comparison is small.
+Using auction awards in place of final-month face amounts gives
+a point of $-\$687{,}580$ and an upper bound of $-\$373{,}677$.
+Using offering amounts instead gives $-\$694{,}408$ and
+$-\$383{,}340$, respectively.
+
+Persistence beyond settlement, a correction outside the window,
+or a change in clean prices is a different experiment. In
+particular the invoices alone put no finite bound on an
+unrestricted post-settlement transfer. Equation~\eqref{eq:suff}
+shows exactly where such a transfer would enter.
+
+\section{A common coupon after a frozen invoice}\label{sec:design}
+
+The invoice at the first reopening in Table~\ref{tab:may} was
+already fixed when the buyer took delivery. Suppose Treasury
+could add one adjustment to the common coupon that day. Setting
+the coupon to its prompt-reset value protects every previously
+issued unit. It leaves the buyer paying for interest that the
+coupon will never contain. Adding the full invoice difference
+protects the buyer but changes the interest on every unit already
+outstanding. This conflict motivates the following contract
+problem.
+
+\subsection{Admissible adjustments}
+Keep the fixed faces $q_i$ and $W_i$ of Section~\ref{sec:identify}.
+At sale $j$, measure all amounts per \$100 against prompt reset.
+The new buyer pays the sum of past coupon adjustments plus a
+newly frozen increment $b_j$. For the historical windows
+$b_j=(n_j-1)_+\delta_j$. After observing $b_j$, the issuer
+adds $z_j$ to the running coupon balance and carries this entry
+into all later invoices. All units receive the same coupon.
+The current invoice thus honors the lock on the new increment.
+Future invoices reflect the rule chosen today.
+This is a prospective term of issuance. Replaying the rule
+on historical shocks holds the new increments fixed, and
+recomputes the subsequent cumulative invoices.
+
+Let $b_0=0$. The final deviations by cohort, in dollars per \$100,
+are
+\begin{equation}\label{eq:error}
+ e_0=\sum_{k=1}^m z_k,\qquad
+ e_i=\sum_{k=i}^m z_k-b_i\quad(1\le i\le m).
+\end{equation}
+Consider the first sale at which $b_j\ne0$. Each earlier cohort
+then has deviation $z_j$, while the incoming cohort has deviation
+$z_j-b_j$. A later adjustment adds the same amount to both.
+Thus the difference $b_j$ persists through the coupon and at
+least one cohort must retain a nonzero deviation.
+
+We require $z_j$ to lie on the line segment from $0$ to $b_j$.
+The issuer can retain any share of the frozen increment in the
+coupon and must leave the balance alone on a zero shock.
+Release on settlement takes $z_j=b_j$. Through-settlement
+uses $z_j=b_j+\delta_j$ in an active window, outside this
+segment. We use it as an observed benchmark. A signed accrual
+adjustment here is a bookkeeping entry, with no separate
+restriction on an individual day's rate after correction.
+Implementation with a binding daily floor or a mandated notice
+period for corrections would require additional contract terms.
+
+Assume $|b_j|\le B_j$, where the caps are fixed and the entire
+box of shock sequences is allowed. A decision can depend on
+$b_1,\ldots,b_j$ but not future shocks. Faces are fixed for the
+optimization. The rule derived next needs only those already
+issued and the size of the current sale.
+
+\begin{theorem}\label{th:mean}
+For any number of sales the unique admissible policy that
+balances nominal interest, $\sum_i q_i e_i=0$ on every path,
+is
+\begin{equation}\label{eq:neutral}
+ z_j=\frac{q_j}{W_j}b_j .
+\end{equation}
+The same policy minimizes the largest possible face-weighted
+sum of squared deviations. Its value is
+\begin{equation}\label{eq:min}
+ \min_{\rm causal}\ \sup_{|b_j|\le B_j}\sum_{i=0}^m q_i e_i^2
+ = \sum_{j=1}^m \frac{q_jW_{j-1}}{W_j}B_j^2 .
+\end{equation}
+The lower bound holds even when adjustments may take any real
+value. Every minimizer agrees with \eqref{eq:neutral} at every
+prefix of a corner of the shock box.
+\end{theorem}
+
+\begin{proof}
+Take any prefix and set every remaining shock to zero.
+Admissibility forces every remaining adjustment to vanish, so
+terminal balance requires balance at this prefix. The change in
+the face-weighted sum at sale $j$ is $W_jz_j-q_j b_j$.
+Setting this to zero proves necessity and sufficiency.
+
+For the second assertion let $\mu_j$ be the weighted mean
+of the deviations just after sale $j$, with $\mu_0=0$.
+Let $V_j$ be the sum of squared distances to this mean weighted
+by face. Adding $z_j$ to each of the older units preserves
+their within-group dispersion. Their new mean is
+$\mu_{j-1}+z_j$ and the entering group has value $z_j-b_j$.
+Subtracting their joint mean from each group gives
+\begin{align}
+ W_j\mu_j&=W_{j-1}\mu_{j-1}+W_jz_j-q_jb_j,\label{eq:mean}\\
+ V_j-V_{j-1}&=\frac{q_jW_{j-1}}{W_j}(\mu_{j-1}+b_j)^2.\label{eq:var}
+\end{align}
+For completeness, the two displacements from the joint mean
+are $q_j(\mu_{j-1}+b_j)/W_j$ and
+$-W_{j-1}(\mu_{j-1}+b_j)/W_j$. This gives the second line.
+
+For any fixed causal policy choose the next shock of size $B_j$
+with the sign of $\mu_{j-1}$, breaking ties arbitrarily. This
+constructs one admissible path. Each contribution to $V_m$ is
+at least the corresponding term on the right of \eqref{eq:min}.
+The terminal loss is $V_m+W_m\mu_m^2$. The policy
+\eqref{eq:neutral} keeps every mean zero and attains equality
+in the worst case.
+
+If a policy first departs from that rule along a corner prefix,
+each earlier increment of $V$ has attained its bound and the
+departure makes the new mean nonzero. Take the remaining signs
+as above. Either the next increment is strictly larger, even
+when the next cap is zero, or the terminal mean contributes
+strictly. This proves the corner assertion.
+\end{proof}
+
+There is a timing reason for the minimax qualification.
+With two reopenings and equal faces the rule sets $z_1=b_1/2$.
+An issuer that knows $b_2$ in advance could instead try to move
+the first mean toward $-b_2$, reducing the second term in
+\eqref{eq:var}. The next shock can undo that choice when it is
+unknown. No probability distribution or independence of weekly
+rate changes is needed for Theorem~\ref{th:mean}.
+
+\section{Two reset delays under absolute loss}\label{sec:absolute}
+
+Now charge $\sum_i q_i|e_i|$. With one shock $x$ and faces $a$
+and $b$, the problem is to minimize $a|t|+b|t-x|$ over the
+segment from 0 to $x$. One can protect the larger block
+completely. With another sale to come, doing so may be costly.
+
+Consider two dates with positive caps $P,Q$, in that order.
+Denote the shocks by $x,y$. Let $a$ be all principal outstanding
+just before the first, $b$ the face issued then, $f\ge0$ the
+total face sold at intervening dates with zero caps, and $c$
+the face issued at the second. Later zero-cap cohorts have
+zero deviations. The mass $f$ matters because it pays for the
+first correction and remains exposed to the second.
+Write
+\[
+ d=|a-b|,\qquad C=\min(c,a+b+f),\qquad H=C-f.
+\]
+
+\begin{theorem}\label{th:absolute}
+For the segment restriction of Section~\ref{sec:design} the
+smallest worst-case absolute loss is
+\begin{equation}\label{eq:absvalue}
+ \min(a,b)P + C Q -
+ \begin{cases}
+ (H-d)\min\{P/2,\ HQ/(H+d)\},&H>d,\\
+ 0,&H\le d .
+ \end{cases}
+\end{equation}
+For $a\ge b$ and $x\ge0$ one optimal first adjustment is
+\begin{equation}\label{eq:t}
+ t=
+ \begin{cases}
+ (H-d)\min\{x/(2H),\ Q/(H+d)\},&H>d,\\
+ 0,&H\le d.
+ \end{cases}
+\end{equation}
+For $a<b$ subtract the displayed adjustment from $x$.
+Extend by odd symmetry to $x<0$. At the second date choose a
+weighted median of $0,x,t,t+y$ with weights $a,b,f,c$,
+project it onto the segment from $t$ to $t+y$, and use its
+difference from $t$ as the second adjustment.
+\end{theorem}
+
+\begin{proof}
+Let $u$ be the sum of the two adjustments. By
+\eqref{eq:error} the objective after observing $y$ is
+\begin{equation}\label{eq:med}
+ a|u|+b|u-x|+f|u-t|+c|u-t-y|,\qquad
+ u\in[\min(t,t+y),\max(t,t+y)] .
+\end{equation}
+A weighted median minimizes this convex piecewise linear
+function on the line, and projecting a minimizer onto the
+feasible segment gives a constrained minimizer.
+Changing all signs permits $x\ge0$. Reflecting about $x/2$
+exchanges $a,b$ and sends $(t,u,y)$ to $(x-t,x-u,-y)$.
+We can therefore assume $a\ge b$ and $0\le t\le x$.
+
+For $y\ge0$ move $u$ from $t$ to $t+y$. The initial slope
+up to $x$ is $d+f-c$. Beyond $x$ it is $a+b+f-c$.
+For $y\le0$ move instead from $t$ to $t+y$ toward the left.
+The slopes with respect to distance traveled are $-d+f-c$
+up to 0 and $a+b+f-c$ beyond 0. In both directions the
+starting loss is $bx+dt+c|y|$. Integrating only the negative
+slopes gives the minimized losses at $y=r$ and $y=-r$,
+respectively, for $r\ge0$,
+\begin{align*}
+ G_+(t,r)&=bx+dt+Cr-(H-d)_+\min(r,x-t),\\
+ G_-(t,r)&=bx+dt+Cr-(H+d)_+\min(r,t).
+\end{align*}
+For example if $c>a+b+f$, continuing all the way to the
+endpoint is optimal in both directions. This lowers the
+coefficient of $r$ from $c$ to $a+b+f$, giving the cap $C$.
+The same formulas apply at $t=0$ or $t=x$ by continuity.
+
+For fixed $t$ these functions are convex in $r$. The positive
+branch is nondecreasing and both start at the same value.
+Consequently the worst case is the larger of $G_+(t,Q)$ and
+$G_-(t,Q)$. If $H\le d$, the positive branch equals
+$bx+dt+CQ$ and dominates the other branch. Take $t=0$.
+
+Suppose $H>d$. Relative to $bx+CQ$ the amount saved by
+the first choice is
+\[
+  \min\{(H-d)Q,\ (H-d)(x-t),\ (H+d)t\}-dt .
+\]
+Indeed the omitted fourth term $(H+d)Q$ is at least the first.
+As $t$ increases from zero the saving rises with slope $H$
+until the third term hits the smaller of the other two.
+Thereafter it is nonincreasing. The first meeting is at
+\eqref{eq:t}, with saving $Ht$. In both regimes the resulting
+loss is nondecreasing in $x$ because $H\le a+b$ implies
+$(H-d)/2\le b$. Substitution of $x=P$ proves
+\eqref{eq:absvalue}.
+\end{proof}
+
+For example, take $(a,b,f,c)=(4,3,0,3)$ and $P=Q=1$.
+Protecting the four old units on the first sale sets $t=0$
+and permits a worst loss of 6. At $x=1$ the optimal first
+adjustment is $1/3$. A second shock of $1$ leads to $u=1$,
+and a second shock of $-1$ leads to $u=0$. Both cost 5.
+The neutral rule gives $t=3/7$ and costs $204/35$ when both
+shocks are 1. If two more units arrive between the two dates
+with a zero cap, $H$ drops to 1. Now $t=0$ is optimal. The
+intervening sale changes the decision even though its own
+fixing is current.
+
+\paragraph{Longer sequences.}
+For completeness there is an exact finite optimization for
+any number of active windows. The intermediate value zero
+is useful because the adjustment must vanish there.
+
+\begin{proposition}\label{pr:grid}
+For any continuous convex terminal loss of the deviation
+vector, restricting shocks to $\{-B_j,0,B_j\}$ at date $j$
+preserves the minimax value under the segment constraint.
+Absolute loss gives a linear program on this finite tree.
+\end{proposition}
+\begin{proof}
+Restriction gives a lower bound. Conversely, for each shock
+in $[0,B_j]$ mix 0 and $B_j$ with that mean, and use 0 and
+$-B_j$ on the negative half. For $B_j=0$ take 0 alone.
+Interpolate each tree decision by averaging over the product
+of these two-point distributions for its observed prefix.
+All grid decisions at the current date have the assigned sign
+and magnitude no larger than the grid shock. Their average is
+therefore feasible, and it uses no future observations.
+For a full path, prefix consistency and \eqref{eq:error} imply
+that every deviation equals the average of the corresponding
+grid deviations. Convexity bounds the loss by the worst grid
+value. Absolute values at the leaves are linearized by upper
+bounds on both signs, with a single decision variable at each
+observed prefix.
+\end{proof}
+
+\section{A one-basis-point stress}\label{sec:stress}
+
+Hold each vintage's final-month faces fixed. At every window
+that skips a bill auction allow a daily difference of either
+sign up to $0.01/360$ dollars per \$100, the simple daily
+equivalent of one annual basis point. This is a stress on
+the \emph{accrual rate}, after any floor. It gives
+$B_j=(n_j-1)_+/36{,}000$. It permits a shock even at the four
+windows where realized accrual happened to coincide. Other
+sales have cap zero. There are 17 vintages with one positive cap
+and eight with two. The other 26 have zero loss under every
+rule considered.
+
+For a rule $\pi$ define its dollar loss in one vintage to be
+\[
+ D(\pi)=\max_{|b_j|\le B_j}\frac{1}{100}
+                 \sum_{i=0}^m q_i |e_i(\pi,b)|.
+\]
+The through-settlement comparison takes
+$z_j=n_j b_j/(n_j-1)$ at a positive cap. Thus it uses the
+same underlying daily shock, including its extra day.
+Table~\ref{tab:stress} sums the separate worst cases for
+each vintage. We independently solve the tree linear program
+in Proposition~\ref{pr:grid} and check its value against the
+closed form on all 51 vintages. For each of the four fixed
+linear rules the maximum is attained at a corner by convexity.
+
+\begin{table}[htbp]
+\centering
+\caption{Sum of worst absolute deviations in dollars under a
+one-basis-point daily-rate stress, by number of active windows.}
+\label{tab:stress}
+\tb
+\begin{tabular}{lrrr}\toprule
+Rule&One&Two&All\\\midrule
+Through settlement&476,267&626,514&1,102,780\\
+Release on settlement&259,136&392,026&651,162\\
+Protect earlier units, $z_j=0$&212,793&247,756&460,550\\
+Cash balance, \eqref{eq:neutral}&231,544&223,484&455,028\\
+Absolute optimum&212,793&188,857&401,650\\\bottomrule
+\end{tabular}
+\end{table}
+
+With one delay, protecting the earlier units is nearly optimal
+in these data because the original tranche is typically at
+least as large as the reopening. A second delay changes the
+comparison. In the October 2025 vintage, \$31.722 billion
+was followed by two sales of close to \$28 billion each.
+Both windows had four days. The worst absolute loss falls
+from \$46,666 under $z_j=0$ to \$41,663 under cash balance
+and \$36,551 under the absolute optimum.
+The latter can leave a signed difference for the issuer.
+In the October 2019 vintage the \$25 million off-cycle sale
+between the two active windows enters as $f$ in
+Theorem~\ref{th:absolute}.
+
+A different comparison replays the historical rate differences.
+It requires no choice of caps for the four fixed rules.
+The gross sums after netting within cohort are \$2,297,460
+under through-settlement, \$1,344,402 under release,
+\$998,993 under protection of earlier units and \$1,003,688
+under cash balance. Thus protection of earlier units has a
+slightly smaller realized absolute sum than cash balance, even
+though its worst-case sum in Table~\ref{tab:stress} is larger.
+Neither exercise selects a rule without specifying an objective.
+
+\paragraph{Implications.}
+On the historical scale of these sales, the most consequential
+distinction for measurement is whether one deducts the buyer's
+accrued interest. In the contract problem the decisive choice is
+which invoices must remain fixed. If Treasury can replace today's
+invoice by the prompt-reset invoice there is no conflict between
+the cohorts. With today's invoice locked, later buyers must be
+charged for earlier corrections to keep past exposure from
+reappearing in every later sale. The rule in
+\eqref{eq:neutral} then removes aggregate nominal exposure
+on every path while leaving offsetting deviations across cohorts.
+Evaluating a change in issuance practice would also require
+auction pricing, the operational cost of corrections and the
+timing of actual cash payments.
+
+\Needspace{8\baselineskip}
+\section*{Acknowledgment}
+Zirun Nie initiated this program of finance research and requested
+reproducible analyses using public data. Astra, an OpenAI Codex
+assistant, proposed the reopening question, studied the terms and
+prior work, developed the identification and optimization arguments,
+assembled the Treasury extracts, wrote and tested the programs and
+drafted and revised this manuscript. The replication files distinguish
+exact arithmetic from numerical checks. This study is independent
+of the U.S. Treasury.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{arrc} Alternative Reference Rates Committee, FRN Working Group.
+\href{https://www.treasurydirect.gov/files/laws-and-regulations/auction-regulations-uoc/sofr-indexed-frn/alternative-reference-rates-committee.pdf}{Response to Treasury request for information on SOFR-indexed floating-rate notes}.
+July 2, 2020, question 3.8, pp.~4--5.
+
+\bibitem{bip} D. Bertsimas, D. A. Iancu and P. A. Parrilo.
+\href{https://doi.org/10.1109/TAC.2011.2162878}{A hierarchy of near-optimal policies for multistage adaptive optimization}.
+\emph{IEEE Transactions on Automatic Control} \textbf{56} (2011), 2809--2824.
+
+\bibitem{fl} M. Fleckenstein and F. A. Longstaff.
+\href{https://doi.org/10.1016/j.jfineco.2020.04.006}{The US Treasury floating rate note puzzle: Is there a premium for mark-to-market stability?}
+\emph{Journal of Financial Economics} \textbf{137} (2020), 637--658.
+
+\bibitem{hj} J. S. Hartley and U. J. Jermann.
+\href{https://doi.org/10.1016/j.jfineco.2024.103833}{The pricing of U.S. Treasury floating rate notes}.
+\emph{Journal of Financial Economics} \textbf{155} (2024), 103833.
+
+\bibitem{lz} A. Le and H. Zhu.
+\href{https://www.mit.edu/~zhuh/LeZhu_FRN.pdf}{Less Duration, More Durable: The Case for Using Floating-Rate Debt to Reduce Treasury Borrowing Costs}.
+Working paper, November 11, 2026.
+
+\bibitem{rep} Z. Nie.
+\href{https://github.com/GhoulRabbit/treasury-reopening-lockouts/tree/v1.0}{Replication files for this paper, version 1.0}.
+Frozen tables, source queries, separate invoice reconstruction,
+bounds and stress calculations, December 2026.
+
+\bibitem{rule} U.S. Department of the Treasury.
+\href{https://www.treasurydirect.gov/files/laws-and-regulations/2013-18178.pdf}{Sale and issue of marketable book-entry Treasury bills, notes, and bonds}.
+Final rule, \emph{Federal Register} \textbf{78} (July 31, 2013),
+46426 ff., especially the amendments to 31 CFR Part 356,
+Appendix B, on FRNs.
+
+\bibitem{terms} U.S. Department of the Treasury.
+\href{https://www.treasurydirect.gov/files/laws-and-regulations/auction-regulations-uoc/frn-term-sheet.pdf}{Treasury Floating Rate Note Term Sheet},
+Sections VIII and IX.
+See also \href{https://www.treasurydirect.gov/auctions/reopenings/}{Reopenings}.
+
+\bibitem{faq} U.S. Department of the Treasury.
+\href{https://www.treasurydirect.gov/laws-and-regulations/auction-regulations-uoc/frn-faq/}{Frequently Asked Questions on Floating Rate Notes},
+entry on the two-day lockout.
+
+\bibitem{may} U.S. Department of the Treasury.
+\href{https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/A_20250522_3.pdf}{Offering announcement of May 22, 2025}
+and auction results of
+\href{https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20250528_2.pdf}{May 28} and
+\href{https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20250625_2.pdf}{June 25, 2025},
+reopenings of the April 30, 2025 FRN.
+
+\bibitem{files} U.S. Department of the Treasury, Bureau of the Fiscal Service.
+\href{https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/}{Treasury Securities Auctions Data},
+\href{https://fiscaldata.treasury.gov/datasets/frn-daily-indexes/}{FRN Daily Indexes} (updated table), and
+\href{https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/}{Monthly Statement of the Public Debt},
+Table 3, marketable securities.
+Fiscal Data, downloaded December 18, 2026.
+\end{thebibliography}
+\end{document}

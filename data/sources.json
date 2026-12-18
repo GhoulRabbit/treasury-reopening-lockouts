@@ -1,0 +1,46 @@
+{
+  "sales": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?page[size]=1000&filter=floating_rate:eq:Yes,auction_date:gte:2014-01-01",
+    "download": "2026-12-18",
+    "date_field": "auction_date",
+    "source_max": "2026-09-23",
+    "source_rows": 155,
+    "sha256_source": "28ccb5a0ec27c21d31938dd84298f94e1435a7b9b14fa735c82abf11555deba5",
+    "sha256_second": "28ccb5a0ec27c21d31938dd84298f94e1435a7b9b14fa735c82abf11555deba5",
+    "extract_rows": 155,
+    "sha256_extract": "ed91ada0d94d3a3feb5a63d73a32ca69ebf53236906015d8add0e32d05a17332"
+  },
+  "faces": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_3_market?page[size]=10000&filter=security_class1_desc:eq:Floating+Rate+Notes,record_date:gte:2014-01-01",
+    "download": "2026-12-18",
+    "date_field": "record_date",
+    "source_max": "2026-11-30",
+    "source_rows": 3519,
+    "sha256_source": "9e4b768231bccd0e9dd7bba59c04bd94c5a2cc2aaea05417a2ad0f3dd7b72311",
+    "sha256_second": "9e4b768231bccd0e9dd7bba59c04bd94c5a2cc2aaea05417a2ad0f3dd7b72311",
+    "extract_rows": 297,
+    "sha256_extract": "e33abe5bb6b91d42e4dc435b33159a4cf7fcf131ab6b5690247260a2c8bc4826"
+  },
+  "bills": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?page[size]=1000&filter=security_term:eq:13-Week,auction_date:gte:2014-01-01",
+    "download": "2026-12-18",
+    "date_field": "auction_date",
+    "source_max": "2026-10-19",
+    "source_rows": 668,
+    "sha256_source": "f54daa2c208875af8721138fce9b89c58e3777bb6c0d402032d223d85fe703c7",
+    "sha256_second": "f54daa2c208875af8721138fce9b89c58e3777bb6c0d402032d223d85fe703c7",
+    "extract_rows": 665,
+    "sha256_extract": "15419095bde012064b05b3798dc2727ddd4db65ccb3827c72f1636306ecb6c3b"
+  },
+  "daily": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/frn_daily_indexes_v2?page[size]=10000",
+    "download": "2026-12-18",
+    "date_field": "record_date",
+    "source_max": "2026-12-17",
+    "source_rows": 2974,
+    "sha256_source": "9f4e2d01a368da53f713d0970057d8a902c3598ebf5b039fc4677745abbca2c9",
+    "sha256_second": "9f4e2d01a368da53f713d0970057d8a902c3598ebf5b039fc4677745abbca2c9",
+    "extract_rows": 2348,
+    "sha256_extract": "77b7bd7c2452f2c2184bd55e8ec891b396752d1c5acc7b806841935f83f6a64b"
+  }
+}

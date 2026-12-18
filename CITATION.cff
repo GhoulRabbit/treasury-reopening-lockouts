@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the replication version used."
+title: "Who bears the reset delay when Treasury reopens a floating-rate note?"
+type: software
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-18"
+repository-code: "https://github.com/GhoulRabbit/treasury-reopening-lockouts"
+url: "https://ghoulrabbit.github.io/treasury-reopening-lockouts/"
+preferred-citation:
+  type: report
+  title: "Who bears the reset delay when Treasury reopens a floating-rate note?"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  institution:
+    name: "Qiuzhen College, Tsinghua University"
+  year: 2026
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/treasury-reopening-lockouts/tree/v1.0"

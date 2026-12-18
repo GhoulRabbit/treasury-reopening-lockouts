@@ -1,0 +1,56 @@
+Replication record, December 18, 2026
+Who bears the reset delay when Treasury reopens a floating-rate note? · Version 1.0
+CPython 3.12.14, NumPy 2.3.5, SciPy 1.18.1, Windows x64.
+
+The four Treasury API responses were downloaded twice. All four raw
+SHA-256 digests matched. The sorted extracts matched byte for byte.
+The clean test began with only copies of code/ and data/ and no results
+directory. The four calculations ran in separate Python processes.
+All 11 results files reproduced byte for byte.
+
+155 FRN sales, 665 bill results, 297 principal records, 2348 daily rows.
+All 104 reopening invoices and 14 nonmissing initial invoices matched.
+Four daily windows have 14 days with distinct indexes and 42 comparisons.
+The second construction uses integer billionths per $100. It varied each
+active lockout length against observations and recovered 64 possible
+calendar combinations with six unobserved active final days.
+Fixed-face signed nominal bounds in dollars
+-711830.505399518 to -373442.093758961.
+
+The analytical stress value was compared to a finite decision-tree LP
+in 51 vintages. The 108 extra games check the two-window formula, including
+intermediate zero-shock tranches. Each uses a linear program and 81 exact
+sample paths. The tolerance for the numerical check on the scaled LP
+objective is 1e-7. Neither numerical checks nor file hashes constitute
+a proof of the mathematical results.
+
+SHA-256 of the other files in this version
+705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da  .gitattributes
+6aa3f0aea412fc70335f8e782eeee92009e1f40316b4a8da72952fc3c519b1b0  CITATION.cff
+3f896763de70c39a391b6a516a5264866041a5ff66bb93862cd597543113b04f  README.md
+d3be1c0a553ca64b6ea2db5bcfcb6d6a0cfcf266a6db84b5e88fde04b8af0f6e  REPLICATION.md
+ba37a0cdec7731d53262feae419c54fb7cfa51ee225eae3f95539b3e03560abf  code/audit.py
+3ea4666f2cb405460f92c7f9ca1af888ddf215ea423dd05de84bf21b0ee6c5f5  code/design.py
+7f88ed3d0d15fdb018668a9926515e07f33d2d400a993d19364ba21e538369d5  code/rebuild.py
+a67a05c6ff79af117151922094940c50040ba5134e1a9e758f5648486ab0efd9  code/report.py
+8d5df4ce267f588b6c14e7b6afa8e10af4023b628bfc5914d6a3dbcd9698957d  code/source.py
+15419095bde012064b05b3798dc2727ddd4db65ccb3827c72f1636306ecb6c3b  data/bills.csv
+77b7bd7c2452f2c2184bd55e8ec891b396752d1c5acc7b806841935f83f6a64b  data/daily.csv
+e33abe5bb6b91d42e4dc435b33159a4cf7fcf131ab6b5690247260a2c8bc4826  data/faces.csv
+ed91ada0d94d3a3feb5a63d73a32ca69ebf53236906015d8add0e32d05a17332  data/sales.csv
+e124acf0cc978db5130b3b2e4b1e15d802fafe5ec76ef177ab3c5d63864fc7a4  data/sources.json
+01fa4c9e90bbdbf0046b88bfca9985d9a66979c89be666e5f5b6252323f313a6  index.html
+2efd57274b195cd06bedb1bdfc750ae8849065affa76275e56dc060f11ae56e4  paper.pdf
+e5d1f62a6e43e156612e24701ed0fae373a7dab0e65d6da89235db5e9e3ad2aa  paper.tex
+c269e8e48f4f2f22542cdaea08a7ac0ce39a3b863693636cc43450d9c60f78e2  requirements.txt
+ffc15ae1c9d56b0a64f2f526324e3a08ed41d5e404d14b5c3a009a39cac19399  results/audit.csv
+0dd05075b27d789c80dc74e7b4990a75bab58a25fc3137d8eff56636200b6376  results/bounds.csv
+6b9ae7ccb8e8d3148342dfc902aaf7582444c8902fc90bb72fe6990b1918f195  results/cohorts.csv
+2859a0f2655f0ee534aac91fa46d490fb1809eaa60818a1a11e1457e44277318  results/conventions.csv
+5756a8abb2bb7fde186330ed48164e87307b350617d645ce8beac52bf0de5116  results/events.csv
+07726f5d38e291111f7f791189dd60e3e5e08246adb463d857428153a2377991  results/historical.csv
+87efacf07bc095d38c6670bee0b8c9d33a87c8ffb822d2e7394c0ae0eb7e137b  results/invoices.csv
+62d425209eebf83b816f98f261e335422e86d2e6bd52c49b0e07e0da7486e7a7  results/paired.csv
+a7e9a14651fca26e601ca15d48545dac08e31b9a67c351d30ea9102fc58a56f3  results/stress.csv
+2e8d7fc856a049ecd7b5c49e6e98b5ab0345e832df83459434048562252bd8c9  results/totals.csv
+873b91a196dc620d1d51dc22e4a0fcaafd17b841714cb8607198ccc8c0978253  results/weights.csv
