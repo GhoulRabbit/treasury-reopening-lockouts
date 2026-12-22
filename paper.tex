@@ -44,7 +44,7 @@ The unique rule that balances the nominal cash flows on every path
 minimizes worst-case squared deviations across issue cohorts.
 For absolute deviations we derive a different optimal rule for two delays.
 
-\section{Two notes on the same day}\label{sec:ex}
+\section{Reset timing for reopened Treasury notes}\label{sec:ex}
 
 On May 30, 2025, two U.S. Treasury notes used different values
 for the same floating-rate index. The January 31 note used
@@ -124,7 +124,7 @@ multiaffine interpolation as in Bertsimas, Iancu and Parrilo
 zero invoice error, and a zero-shock date can still bring a new
 cohort into the problem.
 
-\section{The invoice and the next coupon}\label{sec:invoice}
+\section{Invoice amounts and the next coupon}\label{sec:invoice}
 
 Write $T$ for the settlement date of a reopening.
 A \emph{fixing} specifies the bill auction used to compute a day's
@@ -267,7 +267,7 @@ cohort faces at the month of its final sale. This choice keeps
 small changes across monthly statements out of the cash-flow
 identity.
 
-\subsection{The missing day}
+\subsection{Comparison of accrual calendars for Treasury reopenings}
 Table~\ref{tab:hit} compares exact matches at published precision.
 Fourteen original issues have nonmissing accrued interest owing to
 delivery after the dated date. All three calendars match those
@@ -358,7 +358,7 @@ answer different questions. A unit issued in November can be an
 incoming unit in November and an older unit in December. Its
 first coupon nets the two exposures.
 
-\section{What the invoices identify}\label{sec:identify}
+\section{Identification from auction invoices}\label{sec:identify}
 
 Consider one vintage with sales $0,1,\ldots,m$ before its
 first coupon. Let $q_i>0$ denote fixed face amounts in dollars
@@ -404,7 +404,7 @@ already inside the \emph{next} difference $g_{j+1}-g_j$,
 weighted by the larger face $W_j$. Its contribution is counted
 exactly once.
 
-\paragraph{A check that allows the calendar to vary by sale.}
+\paragraph{Sensitivity to sale-specific calendars.}
 For a nonzero window $j$, let $\ell_j$ be any integer between
 zero and $n_j$. Retain the old fixing for its first $\ell_j$
 days and then switch. Write $\ell_j=0$ when $\delta_j=0$ and
@@ -440,7 +440,7 @@ December 27, 2024&73,433&24,553\\\bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{What fixes the sign.}
+\paragraph{Determinants of the sign.}
 Across all vintages the invoice term of \eqref{eq:suff} is
 $-\$398{,}869$. The one observed active final day adds \$874.
 For the upper endpoint add the positive 2024 amount in
@@ -476,7 +476,7 @@ particular the invoices alone put no finite bound on an
 unrestricted post-settlement transfer. Equation~\eqref{eq:suff}
 shows exactly where such a transfer would enter.
 
-\section{A common coupon after a frozen invoice}\label{sec:design}
+\section{Common coupons after invoice determination}\label{sec:design}
 
 The invoice at the first reopening in Table~\ref{tab:may} was
 already fixed when the buyer took delivery. Suppose Treasury
@@ -702,7 +702,7 @@ with a zero cap, $H$ drops to 1. Now $t=0$ is optimal. The
 intervening sale changes the decision even though its own
 fixing is current.
 
-\paragraph{Longer sequences.}
+\paragraph{Longer reset sequences.}
 For completeness there is an exact finite optimization for
 any number of active windows. The intermediate value zero
 is useful because the adjustment must vanish there.
@@ -796,7 +796,7 @@ slightly smaller realized absolute sum than cash balance, even
 though its worst-case sum in Table~\ref{tab:stress} is larger.
 Neither exercise selects a rule without specifying an objective.
 
-\paragraph{Implications.}
+\paragraph{Implications for Treasury reopenings.}
 On the historical scale of these sales, the most consequential
 distinction for measurement is whether one deducts the buyer's
 accrued interest. In the contract problem the decisive choice is
@@ -813,14 +813,7 @@ timing of actual cash payments.
 
 \Needspace{8\baselineskip}
 \section*{Acknowledgment}
-Zirun Nie initiated this program of finance research and requested
-reproducible analyses using public data. Astra, an OpenAI Codex
-assistant, proposed the reopening question, studied the terms and
-prior work, developed the identification and optimization arguments,
-assembled the Treasury extracts, wrote and tested the programs and
-drafted and revised this manuscript. The replication files distinguish
-exact arithmetic from numerical checks. This study is independent
-of the U.S. Treasury.
+I initiated this program of finance research and requested reproducible analyses using public data. Astra, an AI assistant from OpenAI, proposed the reopening question, studied the terms and prior work, developed the identification and optimization arguments, assembled the Treasury extracts, wrote and tested the programs and drafted and revised this manuscript. The replication files distinguish exact arithmetic from numerical checks. This study is independent of the U.S. Treasury.
 
 \begin{thebibliography}{99}
 \raggedright

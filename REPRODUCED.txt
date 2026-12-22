@@ -1,3 +1,9 @@
+Current typesetting, 15 pages
+paper.pdf SHA-256  b396a6abf3020df9a7063c254508f02997cd50af550c5d05a78d89db133e55b4
+paper.tex SHA-256  04bd74187983d2a127f0a738a3b2e45125b5c51429e88721dc8cef896962fc29
+
+Original verification record, commit 9e6e3d2531a3e6b773dd7007fdb54b34cd27e7dc
+
 Replication record, December 18, 2026
 Who bears the reset delay when Treasury reopens a floating-rate note? · Version 1.0
 CPython 3.12.14, NumPy 2.3.5, SciPy 1.18.1, Windows x64.
